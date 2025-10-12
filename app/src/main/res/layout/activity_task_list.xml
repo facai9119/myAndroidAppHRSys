@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <!-- 顶部标题栏 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingVertical="12dp">
+
+        <Button
+            android:id="@+id/back_button"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="@null"
+            android:text="返回"
+            android:textColor="@color/colorPrimary" />
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="待办/待阅事项"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:textColor="@color/colorTextPrimary"
+            android:gravity="center" />
+
+        <View
+            android:layout_width="48dp"
+            android:layout_height="48dp" />
+
+    </LinearLayout>
+
+    <!-- 任务统计区域 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:padding="12dp"
+        android:background="@color/colorSurface">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:gravity="center">
+
+            <TextView
+                android:id="@+id/todo_count_text_view"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="待办事项：0"
+                android:textSize="16sp"
+                android:textColor="@color/colorTextPrimary" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:gravity="center">
+
+            <TextView
+                android:id="@+id/read_count_text_view"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="待阅事项：0"
+                android:textSize="16sp"
+                android:textColor="@color/colorTextPrimary" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:gravity="center">
+
+            <TextView
+                android:id="@+id/done_count_text_view"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="已办事项：0"
+                android:textSize="16sp"
+                android:textColor="@color/colorTextPrimary" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:gravity="center">
+
+            <TextView
+                android:id="@+id/read_done_count_text_view"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="已阅事项：0"
+                android:textSize="16sp"
+                android:textColor="@color/colorTextPrimary" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <!-- 分类标签区域 -->
+    <HorizontalScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/colorSurface">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/all_tasks_tab"
+                android:layout_width="120dp"
+                android:layout_height="48dp"
+                android:text="全部"
+                android:textColor="@color/colorTextSecondary"
+                android:background="@null"
+                android:textSize="16sp" />
+
+            <Button
+                android:id="@+id/todo_tasks_tab"
+                android:layout_width="120dp"
+                android:layout_height="48dp"
+                android:text="待办"
+                android:textColor="@color/colorPrimary"
+                android:background="@null"
+                android:textSize="16sp" />
+
+            <Button
+                android:id="@+id/read_tasks_tab"
+                android:layout_width="120dp"
+                android:layout_height="48dp"
+                android:text="待阅"
+                android:textColor="@color/colorTextSecondary"
+                android:background="@null"
+                android:textSize="16sp" />
+
+            <Button
+                android:id="@+id/unstarted_tasks_tab"
+                android:layout_width="120dp"
+                android:layout_height="48dp"
+                android:text="未开始"
+                android:textColor="@color/colorTextSecondary"
+                android:background="@null"
+                android:textSize="16sp" />
+
+            <Button
+                android:id="@+id/in_progress_tasks_tab"
+                android:layout_width="120dp"
+                android:layout_height="48dp"
+                android:text="进行中"
+                android:textColor="@color/colorTextSecondary"
+                android:background="@null"
+                android:textSize="16sp" />
+
+            <Button
+                android:id="@+id/completed_tasks_tab"
+                android:layout_width="120dp"
+                android:layout_height="48dp"
+                android:text="已完成"
+                android:textColor="@color/colorTextSecondary"
+                android:background="@null"
+                android:textSize="16sp" />
+
+        </LinearLayout>
+
+    </HorizontalScrollView>
+
+    <!-- 任务列表 -->
+    <RecyclerView
+        android:id="@+id/task_recycler_view"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:padding="8dp"
+        android:background="@color/colorBackground" />
+
+    <!-- 添加任务按钮 -->
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/add_task_button"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|end"
+        android:layout_margin="16dp"
+        android:src="@drawable/ic_add"
+        app:backgroundTint="@color/colorPrimary" />
+
+</LinearLayout>

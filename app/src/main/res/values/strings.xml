@@ -1,3 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">HRSystem</string>
+    <string name="app_title">原智慧人力系统</string>
+    <string name="app_subtitle">皓云原智致力于打造智能化及高效协同的组织形态</string>
+    <string name="home">首页</string>
+    <string name="profile">个人中心</string>
+    
+    <!-- 功能模块 -->
+    <string name="function_applications">功能应用</string>
+    <string name="smart_personnel">智能人事</string>
+    
+    <!-- 功能按钮 -->
+    <string name="leave_request">请假</string>
+    <string name="cancel_leave">销假</string>
+    <string name="business_trip">出差</string>
+    <string name="cancel_business_trip">销差</string>
+    <string name="overtime">加班</string>
+    <string name="probation_confirmation">转正申请</string>
+    <string name="resignation_certificate">离职证明</string>
+    <string name="expense_reimbursement">报销费用</string>
+    
+    <!-- 任务统计 -->
+    <string name="pending_tasks">待办事项</string>
+    <string name="pending_reviews">待阅事项</string>
+    <string name="completed_tasks">已办事项</string>
+    <string name="completed_reviews">已阅事项</string>
 </resources>
