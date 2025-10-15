@@ -40,6 +40,9 @@ dependencies {
     testImplementation(libs.junit)
     androidTestImplementation(libs.ext.junit)
     androidTestImplementation(libs.espresso.core)
+    
+    // Google Play Services Location API for GPS functionality
+    implementation("com.google.android.gms:play-services-location:21.0.1")
 
     // Room Database dependencies
     implementation("androidx.room:room-runtime:2.6.1")

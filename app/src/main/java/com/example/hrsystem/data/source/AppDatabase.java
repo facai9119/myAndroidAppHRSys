@@ -9,13 +9,14 @@ import androidx.room.TypeConverters;
 
 import com.example.hrsystem.data.model.AttendanceRecord;
 import com.example.hrsystem.data.model.TaskItem;
+import com.example.hrsystem.data.model.User;
 import com.example.hrsystem.data.source.DateTypeConverter;
 
 /**
  * Room数据库类
  * 连接所有DAO并提供数据库实例
  */
-@Database(entities = {AttendanceRecord.class, TaskItem.class}, version = 1, exportSchema = false)
+@Database(entities = {AttendanceRecord.class, TaskItem.class, User.class}, version = 3, exportSchema = false)
 @TypeConverters({DateTypeConverter.class})
 public abstract class AppDatabase extends RoomDatabase {
 
@@ -27,6 +28,9 @@ public abstract class AppDatabase extends RoomDatabase {
 
     // 提供对TaskDao的访问
     public abstract TaskDao taskDao();
+
+    // 提供对UserDao的访问
+    public abstract UserDao userDao();
 
     /**
      * 获取数据库实例的静态方法

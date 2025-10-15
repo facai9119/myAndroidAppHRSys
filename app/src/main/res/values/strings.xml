@@ -21,6 +21,8 @@
     <string name="expense_reimbursement">报销费用</string>
     
     <!-- 任务统计 -->
+    <string name="task_review_statistics">待办/待阅事项统计</string>
+    <string name="completed_statistics">已办/已阅事项统计</string>
     <string name="pending_tasks">待办事项</string>
     <string name="pending_reviews">待阅事项</string>
     <string name="completed_tasks">已办事项</string>

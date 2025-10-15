@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- 正常状态 -->
+    <item android:state_pressed="false">
+        <shape android:shape="rectangle">
+            <!-- 圆角 -->
+            <corners android:radius="20dp" />
+            <!-- 背景色 - 透明 -->
+            <solid android:color="@android:color/transparent" />
+        </shape>
+    </item>
+    
+    <!-- 按下状态 -->
+    <item android:state_pressed="true">
+        <shape android:shape="rectangle">
+            <!-- 圆角 -->
+            <corners android:radius="20dp" />
+            <!-- 背景色 - 按下时使用浅色背景 -->
+            <solid android:color="@color/colorPrimaryLight" />
+        </shape>
+    </item>
+</selector>

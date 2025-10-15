@@ -39,6 +39,17 @@
         <activity
             android:name=".ui.task.TaskDetailActivity"
             android:exported="false" />
+        
+        <!-- 用户管理相关Activity -->
+        <activity
+            android:name=".ui.user.ProfileActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.user.LoginActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.user.RegisterActivity"
+            android:exported="false" />
     </application>
 
 </manifest>

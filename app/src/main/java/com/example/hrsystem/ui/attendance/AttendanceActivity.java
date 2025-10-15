@@ -17,6 +17,13 @@ import androidx.lifecycle.ViewModelProvider;
 
 import com.example.hrsystem.R;
 import com.example.hrsystem.data.model.AttendanceRecord;
+import com.google.android.gms.location.FusedLocationProviderClient;
+import com.google.android.gms.location.LocationCallback;
+import com.google.android.gms.location.LocationRequest;
+import com.google.android.gms.location.LocationResult;
+import com.google.android.gms.location.LocationServices;
+import com.google.android.gms.location.Priority;
+import com.google.android.gms.tasks.OnSuccessListener;
 
 import java.text.SimpleDateFormat;
 import java.util.Date;
@@ -39,6 +46,9 @@ public class AttendanceActivity extends AppCompatActivity {
     private Location currentLocation;
     private SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.getDefault());
     private SimpleDateFormat timeFormat = new SimpleDateFormat("HH:mm:ss", Locale.getDefault());
+    private FusedLocationProviderClient fusedLocationClient;
+    private LocationRequest locationRequest;
+    private LocationCallback locationCallback;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -69,6 +79,11 @@ public class AttendanceActivity extends AppCompatActivity {
 
         // 获取当前时间
         updateCurrentTime();
+
+        // 初始化位置服务
+        fusedLocationClient = LocationServices.getFusedLocationProviderClient(this);
+        createLocationRequest();
+        createLocationCallback();
 
         // 请求位置权限
         requestLocationPermission();
@@ -104,13 +119,86 @@ public class AttendanceActivity extends AppCompatActivity {
     }
 
     /**
+     * 创建位置请求
+     */
+    private void createLocationRequest() {
+        locationRequest = new LocationRequest.Builder(
+                Priority.PRIORITY_HIGH_ACCURACY,
+                10000) // 10秒更新一次
+                .setWaitForAccurateLocation(false)
+                .setMinUpdateIntervalMillis(5000) // 最小更新间隔5秒
+                .setMaxUpdateDelayMillis(10000) // 最大更新延迟10秒
+                .build();
+    }
+
+    /**
+     * 创建位置回调
+     */
+    private void createLocationCallback() {
+        locationCallback = new LocationCallback() {
+            @Override
+            public void onLocationResult(LocationResult locationResult) {
+                if (locationResult == null) {
+                    return;
+                }
+                for (Location location : locationResult.getLocations()) {
+                    updateLocationData(location);
+                }
+            }
+        };
+    }
+
+    /**
+     * 更新位置数据
+     */
+    private void updateLocationData(Location location) {
+        currentLocation = location;
+        String locationText = String.format("当前位置：纬度 %.6f, 经度 %.6f", 
+                location.getLatitude(), location.getLongitude());
+        currentLocationTextView.setText(locationText);
+    }
+
+    /**
      * 获取当前位置
      */
     private void getCurrentLocation() {
-        // 这里需要实现获取当前位置的逻辑
-        // 由于简单实现，这里使用模拟位置
-        String mockLocation = "北京市海淀区中关村大街1号";
-        currentLocationTextView.setText("当前位置：" + mockLocation);
+        if (ActivityCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
+            return;
+        }
+        
+        // 获取最新位置
+        fusedLocationClient.getLastLocation()
+                .addOnSuccessListener(this, new OnSuccessListener<Location>() {
+                    @Override
+                    public void onSuccess(Location location) {
+                        if (location != null) {
+                            updateLocationData(location);
+                        } else {
+                            // 如果无法获取最后位置，启动位置更新请求
+                            startLocationUpdates();
+                            Toast.makeText(AttendanceActivity.this, "正在获取位置信息...", Toast.LENGTH_SHORT).show();
+                        }
+                    }
+                });
+    }
+
+    /**
+     * 开始位置更新
+     */
+    private void startLocationUpdates() {
+        if (ActivityCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
+            return;
+        }
+        fusedLocationClient.requestLocationUpdates(locationRequest, locationCallback, null);
+    }
+
+    /**
+     * 停止位置更新
+     */
+    private void stopLocationUpdates() {
+        if (locationCallback != null) {
+            fusedLocationClient.removeLocationUpdates(locationCallback);
+        }
     }
 
     /**
@@ -157,7 +245,8 @@ public class AttendanceActivity extends AppCompatActivity {
         if (currentLocation != null) {
             // 假设当前用户ID为"1001"
             // 实际应用中应该从用户信息中获取
-            String location = "北京市海淀区中关村大街1号";
+            String location = String.format("纬度: %.6f, 经度: %.6f", 
+                    currentLocation.getLatitude(), currentLocation.getLongitude());
             attendanceViewModel.checkIn("1001", location);
         } else {
             Toast.makeText(this, "请先获取位置信息", Toast.LENGTH_SHORT).show();
@@ -171,7 +260,8 @@ public class AttendanceActivity extends AppCompatActivity {
         if (currentLocation != null) {
             // 假设当前用户ID为"1001"
             // 实际应用中应该从用户信息中获取
-            String location = "北京市海淀区中关村大街1号";
+            String location = String.format("纬度: %.6f, 经度: %.6f", 
+                    currentLocation.getLatitude(), currentLocation.getLongitude());
             attendanceViewModel.checkOut("1001", location);
         } else {
             Toast.makeText(this, "请先获取位置信息", Toast.LENGTH_SHORT).show();
@@ -201,6 +291,14 @@ public class AttendanceActivity extends AppCompatActivity {
         // 获取当前位置
         if (ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED) {
             getCurrentLocation();
+            startLocationUpdates(); // 在恢复时继续位置更新
         }
+    }
+
+    @Override
+    protected void onPause() {
+        super.onPause();
+        // 在暂停时停止位置更新以节省电量
+        stopLocationUpdates();
     }
 }
